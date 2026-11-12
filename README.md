@@ -66,7 +66,7 @@ It targets roles such as Cloud Engineer, DevOps Engineer, Platform Engineer, Inf
     ├── img/
     │   └── og-image.png            # Social share / banner image
     └── docs/
-        └── Juan-Manuel-Escudier-CV.pdf
+        └── Juan-Manuel-Escudier-CV-2026-10-28.pdf
 ```
 
 ## Run locally
