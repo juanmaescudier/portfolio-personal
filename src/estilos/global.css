@@ -566,7 +566,7 @@ details.fuentes ul { list-style: none; padding: 0; columns: 2; }
 .numerado .detail-hero .section-label::before { content: none; counter-increment: none; }
 .section-title { margin: 0 0 var(--esp-5); font: 900 clamp(2rem, 4vw, 3rem)/1 var(--f-display); font-stretch: 118%; letter-spacing: -.03em; }
 h1.section-title { font-size: clamp(2.4rem, 5.2vw, 4rem); font-stretch: var(--ancho-display); line-height: .95; }
-.section-intro { max-width: 70ch; margin: 0 0 var(--esp-6); color: var(--tinta-suave); font-size: 1.08rem; }
+.section-intro { margin: 0 0 var(--esp-6); color: var(--tinta-suave); font-size: 1.08rem; }
 .accent { color: var(--acento-texto); }
 
 /* Tarjetas: borde fino que pasa a tinta al pasar el ratón */
@@ -709,7 +709,7 @@ h1.section-title { font-size: clamp(2.4rem, 5.2vw, 4rem); font-stretch: var(--an
 .breadcrumb a { color: var(--tinta-tenue); }
 .breadcrumb .sep { margin: 0 8px; }
 .detail-hero h1 { margin: var(--esp-2) 0 var(--esp-4); }
-.detail-hero .lead { max-width: 72ch; margin: 0 0 var(--esp-5); font-size: 1.12rem; color: var(--tinta-suave); }
+.detail-hero .lead { margin: 0 0 var(--esp-5); font-size: 1.12rem; color: var(--tinta-suave); }
 .spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--esp-6); border-top: 2px solid var(--tinta); }
 .spec { padding: var(--esp-4) var(--esp-4) var(--esp-4) 0; border-bottom: 1px solid var(--linea); }
 .spec .k { font: 11.5px var(--f-mono); color: var(--tinta-tenue); text-transform: lowercase; }
@@ -720,9 +720,10 @@ h1.section-title { font-size: clamp(2.4rem, 5.2vw, 4rem); font-stretch: var(--an
 .arch-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
 .arch-scroll svg { display: block; width: 100%; min-width: 680px; height: auto; }
 .arch-hint { display: none; margin: var(--esp-3) 0 0; font: 11.5px var(--f-mono); color: var(--tinta-tenue); }
-.arch-caption { margin: var(--esp-4) auto 0; max-width: 90ch; font-size: 14px; line-height: 1.6; color: var(--tinta-suave); text-align: center; }
+.arch-caption { margin: var(--esp-4) 0 0; font-size: 14px; line-height: 1.6; color: var(--tinta-suave); text-align: center; }
 
-.content-block { max-width: var(--ancho-texto); }
+/* Los textos ocupan el mismo ancho que las rejillas y tablas de su sección (antes iban a ancho de lectura y quedaban a la izquierda) */
+.content-block { max-width: none; }
 .content-block h2 { margin: 0 0 var(--esp-4); font: 800 1.7rem/1.1 var(--f-display); font-stretch: 112%; letter-spacing: -.02em; }
 .content-block h3 { margin: var(--esp-6) 0 var(--esp-2); }
 .content-block p { color: var(--tinta-suave); }
