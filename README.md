@@ -1,16 +1,24 @@
 # Juanma Escudier — Portfolio
 
-![Juanma Escudier — Cloud & DevOps Junior](public/og-image.png)
+<p align="center">
+  <a href="https://www.juanmaescudier.com"><img src="public/og-image.png" alt="Juanma Escudier — Cloud &amp; DevSecOps Junior" width="100%"></a>
+</p>
 
-[![Live](https://img.shields.io/badge/live-juanmaescudier.com-00C853?style=flat-square)](https://www.juanmaescudier.com)
-[![Astro](https://img.shields.io/badge/Astro-static-141414?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
-[![Three.js](https://img.shields.io/badge/Three.js-3D%20hero-141414?style=flat-square&logo=three.js&logoColor=white)](https://threejs.org/)
-[![Cloudflare Pages](https://img.shields.io/badge/deploy-Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
+<p align="center">
+  <a href="https://www.juanmaescudier.com"><img alt="Live" src="https://img.shields.io/badge/live-juanmaescudier.com-00C853?style=flat-square"></a>
+  <a href="https://astro.build/"><img alt="Astro" src="https://img.shields.io/badge/Astro-BC52EE?style=flat-square&amp;logo=astro&amp;logoColor=white"></a>
+  <a href="https://threejs.org/"><img alt="Three.js" src="https://img.shields.io/badge/Three.js-000000?style=flat-square&amp;logo=threedotjs&amp;logoColor=white"></a>
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&amp;logo=javascript&amp;logoColor=black">
+  <a href="https://pages.cloudflare.com/"><img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=flat-square&amp;logo=cloudflarepages&amp;logoColor=white"></a>
+  <img alt="ES · EN" src="https://img.shields.io/badge/i18n-ES%20%C2%B7%20EN-5E6A7B?style=flat-square">
+</p>
 
-Personal portfolio for **Juan Manuel Escudier Vázquez** — Cloud & DevOps Junior.
-A static site built with **Astro**, sharing the same visual language ("paper and ink") as my runbook, and deployed on **Cloudflare Pages**.
+<p align="center">
+  Personal portfolio for <strong>Juan Manuel Escudier Vázquez</strong> — Cloud &amp; DevSecOps Junior.<br>
+  A static site built with <strong>Astro</strong>, sharing the visual language ("paper and ink") of my runbook, and deployed on <strong>Cloudflare Pages</strong>.
+</p>
 
-🔗 **Live:** https://www.juanmaescudier.com
+<p align="center">🔗 <strong>Live:</strong> <a href="https://www.juanmaescudier.com">www.juanmaescudier.com</a></p>
 
 ---
 
