@@ -1,0 +1,18 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Barra from "../../../componentes/Barra.astro";
+import Pie from "../../../componentes/Pie.astro";
+import CasoJazz from "../../../vistas/CasoJazz.astro";
+import { META } from "../../../i18n/paginas.js";
+import { JSONLD } from "../../../datos/jsonld.js";
+const idioma = "es";
+const pagina = "jazz-en-la-jungla";
+const { titulo, descripcion } = META[pagina][idioma];
+---
+<Base titulo={titulo} descripcion={descripcion} idioma={idioma} pagina={pagina} jsonld={JSONLD["jazz-en-la-jungla"]}>
+  <Barra idioma={idioma} pagina={pagina} />
+  <main id="main" class="contenido numerado">
+    <CasoJazz idioma={idioma} />
+  </main>
+  <Pie idioma={idioma} />
+</Base>

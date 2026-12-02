@@ -1,0 +1,51 @@
+---
+// Contacto. Contenido migrado de contact.html.
+import { traductor, rutas } from "../i18n/index.js";
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+---
+<section class="section">
+      <div class="container">
+        <span class="hero-status revelar">
+          <span class="dot" aria-hidden="true"></span>
+          <span set:html={t("hero.status")}></span>
+        </span>
+        <p class="section-label revelar" data-reveal-delay="1" style="margin-top: var(--esp-5)"><span set:html={t("contact.label")}></span></p>
+        <h1 class="section-title revelar" data-reveal-delay="1" set:html={t("contact.title")}></h1>
+        <p class="section-intro revelar" data-reveal-delay="1" set:html={t("contact.intro")}></p>
+
+        <div class="contact-grid">
+          <a class="contact-card revelar" href="mailto:juanmanuelescudier@gmail.com">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+            <span class="k">Email</span>
+            <span class="v">juanmanuelescudier@gmail.com</span>
+          </a>
+          <a class="contact-card revelar" data-reveal-delay="1" href="https://www.linkedin.com/in/juanma-escudier" target="_blank" rel="noopener">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21H20v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z"/></svg>
+            <span class="k">LinkedIn</span>
+            <span class="v">in/juanma-escudier</span>
+          </a>
+          <a class="contact-card revelar" data-reveal-delay="2" href="https://github.com/juanmaescudier" target="_blank" rel="noopener">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            <span class="k">GitHub</span>
+            <span class="v">github.com/juanmaescudier</span>
+          </a>
+        </div>
+
+        <div class="contact-details revelar" data-reveal-delay="2">
+          <div class="detail-item">
+            <span class="dk" set:html={t("contact.location")}></span>
+            <span class="dv">Cádiz, Andalucía · España</span>
+          </div>
+          <div class="detail-item">
+            <span class="dk" set:html={t("contact.langs")}></span>
+            <span class="dv" set:html={t("contact.langs.v")}></span>
+          </div>
+          <div class="detail-item">
+            <span class="dk" set:html={t("contact.cvk")}></span>
+            <a class="dv link" href={r.cv} download set:html={t("footer.cv")}></a>
+          </div>
+        </div>
+      </div>
+    </section>

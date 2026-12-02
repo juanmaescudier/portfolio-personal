@@ -1,0 +1,12 @@
+# Cloudflare Pages · redirecciones
+# La raíz lleva a la versión en español
+/  /es/  302
+# URLs de la web anterior (HTML estático) → páginas nuevas
+/index.html                      /es/                                301
+/skills.html                     /es/competencias/                   301
+/projects.html                   /es/proyectos/                      301
+/contact.html                    /es/contacto/                       301
+/project-jazz-en-la-jungla.html  /es/proyectos/jazz-en-la-jungla/    301
+/project-linux-cloud-lab.html    /es/proyectos/linux-aws-home-lab/   301
+/project-docker-lab.html         /es/proyectos/docker-lab/           301
+/assets/docs/*                   /docs/:splat                        301

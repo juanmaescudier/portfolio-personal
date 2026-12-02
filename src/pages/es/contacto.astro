@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import Barra from "../../componentes/Barra.astro";
+import Pie from "../../componentes/Pie.astro";
+import Contacto from "../../vistas/Contacto.astro";
+import { META } from "../../i18n/paginas.js";
+import { JSONLD } from "../../datos/jsonld.js";
+const idioma = "es";
+const pagina = "contacto";
+const { titulo, descripcion } = META[pagina][idioma];
+---
+<Base titulo={titulo} descripcion={descripcion} idioma={idioma} pagina={pagina} jsonld={null}>
+  <Barra idioma={idioma} pagina={pagina} />
+  <main id="main" class="contenido">
+    <Contacto idioma={idioma} />
+  </main>
+  <Pie idioma={idioma} />
+</Base>

@@ -1,0 +1,21 @@
+---
+// Pie: el del runbook (marca a la izquierda, nota a la derecha) más los enlaces de la web.
+import { traductor, rutas } from "../i18n/index.js";
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+---
+<footer class="pie pie-web">
+  <div class="pie-marca">
+    <span>~/juanma</span>
+    <span>Cloud &amp; DevSecOps Junior · Cádiz</span>
+  </div>
+  <nav class="pie-enlaces" aria-label={idioma === "es" ? "Pie" : "Footer"}>
+    <a href={r.inicio}>{t("nav.home")}</a>
+    <a href={r.competencias}>{t("nav.skills")}</a>
+    <a href={r.proyectos}>{t("nav.projects")}</a>
+    <a href={r.contacto}>{t("nav.contact")}</a>
+    <a href={r.cv} download>{t("footer.cv")}</a>
+  </nav>
+  <span class="pie-nota">{t("pie.hecho")}</span>
+</footer>

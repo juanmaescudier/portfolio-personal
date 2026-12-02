@@ -1,0 +1,32 @@
+---
+// Barra superior: marca, navegación y botones. Sale de Barra.astro del runbook:
+// en la portada va transparente sobre el 3D. En vez del buscador lleva la navegación,
+// y el botón de idioma es un enlace a la misma página en el otro idioma.
+import { traductor, rutas, otroIdioma, RUTAS } from "../i18n/index.js";
+const { idioma, pagina, portada = false } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+const otro = otroIdioma(idioma);
+const enlaceOtro = RUTAS[otro][pagina];
+const seccion = ["jazz-en-la-jungla", "linux-aws-home-lab", "docker-lab"].includes(pagina) ? "proyectos" : pagina;
+const nav = [
+  ["inicio", "nav.home"],
+  ["competencias", "nav.skills"],
+  ["proyectos", "nav.projects"],
+  ["contacto", "nav.contact"],
+];
+---
+<header class:list={["barra", "barra-web", { "barra-portada": portada }]}>
+  <a class="marca" href={r.inicio} aria-label="~/juanma"><span class="ruta">~/</span>juanma<span class="cursor" aria-hidden="true"></span></a>
+  <nav class="nav-principal" aria-label={idioma === "es" ? "Principal" : "Primary"}>
+    {nav.map(([clave, texto]) => (
+      <a href={r[clave]} aria-current={seccion === clave ? "page" : undefined}>{t(texto)}</a>
+    ))}
+    <a class="idioma solo-movil" href={enlaceOtro} hreflang={otro} lang={otro} aria-label={t("idioma.otro.nombre")}>{t("idioma.otro")}</a>
+  </nav>
+  <div class="botones">
+    <a class="boton idioma solo-escritorio" href={enlaceOtro} hreflang={otro} lang={otro} aria-label={t("idioma.otro.nombre")}>{t("idioma.otro")}</a>
+    {portada && <button id="cambiar-movimiento" class="boton" type="button" data-texto-on={t("anim.on")} data-texto-off={t("anim.off")}>{t("anim.on")}</button>}
+    <button id="cambiar-tema" class="boton" type="button" data-texto-oscuro={t("tema.oscuro")} data-texto-claro={t("tema.claro")}>{t("tema.claro")}</button>
+  </div>
+</header>

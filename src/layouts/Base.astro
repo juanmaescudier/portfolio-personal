@@ -1,0 +1,55 @@
+---
+// Plantilla común. Sale de src/layouts/Base.astro del runbook: fuentes locales (@fontsource),
+// estilos, modo claro/oscuro y animación sin parpadeo. Añade lo que necesita una web pública:
+// idioma, descripción, canónica, versiones en otro idioma (hreflang), Open Graph y JSON-LD.
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../estilos/global.css";
+import { RUTAS } from "../i18n/index.js";
+
+const { titulo, descripcion, idioma, pagina, clase = "", jsonld = null } = Astro.props;
+const sitio = "https://www.juanmaescudier.com";
+const url = (i) => sitio + RUTAS[i][pagina];
+const imagen = sitio + "/og-image.png";
+---
+<!DOCTYPE html>
+<html lang={idioma} data-modo="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content={descripcion}>
+<meta name="author" content="Juan Manuel Escudier Vázquez">
+<link rel="canonical" href={url(idioma)}>
+<link rel="alternate" hreflang="es" href={url("es")}>
+<link rel="alternate" hreflang="en" href={url("en")}>
+<link rel="alternate" hreflang="x-default" href={url("es")}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juanma Escudier">
+<meta property="og:title" content={titulo}>
+<meta property="og:description" content={descripcion}>
+<meta property="og:url" content={url(idioma)}>
+<meta property="og:image" content={imagen}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content={idioma === "es" ? "es_ES" : "en_US"}>
+<meta property="og:locale:alternate" content={idioma === "es" ? "en_US" : "es_ES"}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content={imagen}>
+{jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>}
+<script is:inline>
+  // Antes de pintar: modo y animación guardados, para que no haya parpadeo (modo oscuro por defecto)
+  try {
+    document.documentElement.dataset.modo = localStorage.getItem("web-modo") || "oscuro";
+    document.documentElement.dataset.movimiento = localStorage.getItem("web-animaciones") === "no" ? "reducido" : "normal";
+  } catch (e) {}
+</script>
+</head>
+<body class={clase}>
+<slot />
+<script>import "../scripts/app.js";</script>
+</body>
+</html>

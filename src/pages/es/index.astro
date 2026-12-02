@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import Inicio from "../../vistas/Inicio.astro";
+import { META } from "../../i18n/paginas.js";
+import { JSONLD } from "../../datos/jsonld.js";
+const idioma = "es";
+const pagina = "inicio";
+const { titulo, descripcion } = META[pagina][idioma];
+---
+<Base titulo={titulo} descripcion={descripcion} idioma={idioma} pagina={pagina} clase="es-portada" jsonld={JSONLD["inicio"]}>
+  <Inicio idioma={idioma} />
+</Base>

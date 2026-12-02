@@ -1,4 +1,4 @@
-# Cloudflare Pages — security headers
+# Cloudflare Pages · cabeceras de seguridad y caché
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -6,16 +6,9 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-# Long-cache immutable assets (images & documents)
-/assets/img/*
+# Recursos con hash en el nombre (CSS, JS y fuentes que genera Astro): caché larga
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/docs/*
-  Cache-Control: public, max-age=31536000, immutable
-
-# Stylesheets & scripts — change between deploys, shorter cache
-/assets/css/*
-  Cache-Control: public, max-age=86400
-
-/assets/js/*
+/docs/*
   Cache-Control: public, max-age=86400

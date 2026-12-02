@@ -1,0 +1,165 @@
+---
+// Caso de estudio: Docker Lab. Migrado de project-docker-lab.html.
+import { traductor, rutas } from "../i18n/index.js";
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+---
+<!-- ===== DETAIL HERO ===== -->
+    <section class="section" style="padding-bottom: var(--esp-6)">
+      <div class="container detail-hero">
+        <p class="breadcrumb revelar">
+          <a href={r.inicio} set:html={t("nav.home")}></a><span class="sep">/</span>
+          <a href={r.proyectos} set:html={t("nav.projects")}></a><span class="sep">/</span>
+          <span>Docker Lab</span>
+        </p>
+        <p class="section-label revelar"><span set:html={t("dock2.label")}></span></p>
+        <h1 class="revelar">Docker Lab</h1>
+        <p class="revelar" style="margin-bottom: var(--esp-4)"><span class="status-badge progress"><span class="dot"></span><span set:html={t("projects.docker.status")}></span></span></p>
+        <p class="lead revelar" set:html={t("dock2.lead")}></p>
+        <div class="hero-actions revelar" data-reveal-delay="1">
+          <a class="btn btn-primary" href="https://github.com/juanmaescudier/docker-lab" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            <span set:html={t("jazz.btn.repo")}></span>
+          </a>
+          <a class="btn btn-ghost" href={r.proyectos}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"/></svg>
+            <span set:html={t("jazz.btn.back")}></span>
+          </a>
+        </div>
+
+        <div class="spec-grid revelar" data-reveal-delay="2">
+          <div class="spec"><div class="k" set:html={t("jazz.spec.role")}></div><div class="v" set:html={t("jazz.spec.role.v")}></div></div>
+          <div class="spec"><div class="k" set:html={t("jazz.spec.pattern")}></div><div class="v" set:html={t("dock2.spec.pattern.v")}></div></div>
+          <div class="spec"><div class="k" set:html={t("dock2.spec.state")}></div><div class="v" set:html={t("dock2.spec.state.v")}></div></div>
+          <div class="spec"><div class="k" set:html={t("lab2.spec.stack")}></div><div class="v">Docker · CI/CD · o11y</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <section class="section" style="padding-top: 0; border-top: none;">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("jazz.arch.label")}></span></p>
+        <h2 class="section-title revelar" set:html={t("dock2.arch.title")}></h2>
+        <div class="arch-figure revelar" data-reveal-delay="1">
+          <div class="arch-scroll"><svg viewBox="0 0 960 600" role="img" aria-label="Docker Lab architecture. CI/CD: a developer pushes to GitHub Actions, which builds the images, scans them with Trivy and publishes them to GHCR; the runtime pulls those images. Inside Docker Compose with four segmented networks: a Flask API returns 202 Accepted and enqueues work in Redis, a scalable worker consumes it, and PostgreSQL persists data with Alembic migrations. Observability: Prometheus and Grafana scrape metrics from node_exporter and cAdvisor, and container logs flow through Fluent Bit to Elasticsearch and Kibana." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke-width="1.4" style="stroke:var(--tinta-suave)"/></marker></defs><rect x="186" y="168" width="470" height="392" fill="none" stroke-dasharray="6 5" style="stroke:var(--tinta-tenue)"/><text x="196" y="550" font-size="10.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">docker compose · 4 redes segmentadas</text><rect x="700" y="196" width="222" height="300" fill="none" style="stroke:var(--tinta-tenue)"/><text x="911" y="216" text-anchor="end" font-size="10.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">observabilidad</text><path d="M 152 77 L 190 77" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 378 77 L 416 77" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 470 114 L 360 236" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 388 272 L 470 272" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 490 330 L 392 406" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 388 450 L 470 450" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 656 300 L 712 300" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><path d="M 656 410 L 712 410" fill="none" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><rect x="24" y="40" width="128" height="74" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="24" y="40" width="128" height="3" style="fill:var(--acento)"/><g transform="translate(88.0,69) scale(0.76)"><circle cx="0" cy="-8" r="6" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M -11 13 a11 11 0 0 1 22 0" fill="none" stroke-width="2" style="stroke:var(--tinta)"/></g><text x="88.0" y="99" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">Developer</text><text x="88.0" y="114" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">git push</text><rect x="190" y="40" width="188" height="74" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="190" y="40" width="188" height="3" style="fill:var(--acento)"/><g transform="translate(284.0,69) scale(0.76)"><circle cx="0" cy="0" r="11" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M -4 -5 L 6 0 L -4 5 Z" style="fill:var(--tinta)"/></g><text x="284.0" y="99" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">GitHub Actions</text><text x="284.0" y="114" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">build · Trivy scan</text><rect x="416" y="40" width="150" height="74" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="416" y="40" width="150" height="3" style="fill:var(--acento)"/><g transform="translate(491.0,69) scale(0.76)"><path d="M 0 -12 L 12 -6 L 12 6 L 0 12 L -12 6 L -12 -6 Z" fill="none" stroke-width="1.7" style="stroke:var(--tinta)"/><path d="M -12 -6 L 0 0 L 12 -6 M 0 0 L 0 12" fill="none" stroke-width="1.3" style="stroke:var(--tinta)"/></g><text x="491.0" y="99" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">GHCR</text><text x="491.0" y="114" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">imágenes</text><rect x="220" y="236" width="168" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="220" y="236" width="168" height="3" style="fill:var(--acento)"/><g transform="translate(304.0,265) scale(0.76)"><rect x="-14" y="-13" width="28" height="26" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><line x1="-14" y1="-4" x2="14" y2="-4" stroke-width="1.4" style="stroke:var(--tinta)"/><line x1="-14" y1="4" x2="14" y2="4" stroke-width="1.4" style="stroke:var(--tinta)"/><circle cx="-9" cy="-8.5" r="1.5" style="fill:var(--tinta)"/><circle cx="-9" cy="0" r="1.5" style="fill:var(--tinta)"/><circle cx="-9" cy="8.5" r="1.5" style="fill:var(--tinta)"/></g><text x="304.0" y="295" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">API · Flask</text><text x="304.0" y="310" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">202 Accepted</text><rect x="470" y="236" width="160" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="470" y="236" width="160" height="3" style="fill:var(--acento)"/><g transform="translate(550.0,265) scale(0.76)"><path d="M 0 -12 L 14 -5 L 0 2 L -14 -5 Z" fill="none" stroke-width="1.7" style="stroke:var(--tinta)"/><path d="M -14 2 L 0 9 L 14 2" fill="none" stroke-width="1.7" style="stroke:var(--tinta)"/><path d="M -14 9 L 0 16 L 14 9" fill="none" stroke-width="1.7" style="stroke:var(--tinta)"/></g><text x="550.0" y="295" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">Redis</text><text x="550.0" y="310" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">cola · sesiones</text><rect x="220" y="404" width="168" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="220" y="404" width="168" height="3" style="fill:var(--acento)"/><g transform="translate(304.0,433) scale(0.76)"><rect x="-2" y="-15" width="4" height="6" transform="rotate(0)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(45)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(90)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(135)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(180)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(225)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(270)" style="fill:var(--tinta)"/><rect x="-2" y="-15" width="4" height="6" transform="rotate(315)" style="fill:var(--tinta)"/><circle cx="0" cy="0" r="9" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><circle cx="0" cy="0" r="3" style="fill:var(--tinta)"/></g><text x="304.0" y="463" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">worker</text><text x="304.0" y="478" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">escalable</text><rect x="470" y="404" width="160" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="470" y="404" width="160" height="3" style="fill:var(--acento)"/><g transform="translate(550.0,433) scale(0.76)"><ellipse cx="0" cy="-11" rx="14" ry="5" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M -14 -11 L -14 11" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 14 -11 L 14 11" stroke-width="2" style="stroke:var(--tinta)"/><path d="M -14 0 a14 5 0 0 0 28 0" fill="none" stroke-width="1.6" style="stroke:var(--tinta)"/><path d="M -14 11 a14 5 0 0 0 28 0" fill="none" stroke-width="2" style="stroke:var(--tinta)"/></g><text x="550.0" y="463" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">PostgreSQL</text><text x="550.0" y="478" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">Alembic</text><rect x="712" y="232" width="198" height="84" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="712" y="232" width="198" height="3" style="fill:var(--acento)"/><g transform="translate(811.0,261) scale(0.76)"><rect x="-13" y="-12" width="26" height="24" fill="none" stroke-width="1.6" style="stroke:var(--tinta)"/><rect x="-9" y="2" width="4" height="6" style="fill:var(--tinta)"/><rect x="-2" y="-4" width="4" height="12" style="fill:var(--tinta)"/><rect x="5" y="-8" width="4" height="16" style="fill:var(--tinta)"/></g><text x="811.0" y="291" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">Prometheus + Grafana</text><text x="811.0" y="306" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">node_exporter · cAdvisor</text><rect x="712" y="368" width="198" height="84" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="712" y="368" width="198" height="3" style="fill:var(--acento)"/><g transform="translate(811.0,397) scale(0.76)"><path d="M -10 -13 L 6 -13 L 11 -8 L 11 13 L -10 13 Z" fill="none" stroke-width="1.7" style="stroke:var(--tinta)"/><line x1="-5" y1="-3" x2="6" y2="-3" stroke-width="1.4" style="stroke:var(--tinta)"/><line x1="-5" y1="3" x2="6" y2="3" stroke-width="1.4" style="stroke:var(--tinta)"/><line x1="-5" y1="9" x2="2" y2="9" stroke-width="1.4" style="stroke:var(--tinta)"/></g><text x="811.0" y="427" text-anchor="middle" font-weight="600" font-size="12.5" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">Fluent Bit → ES → Kibana</text><text x="811.0" y="442" text-anchor="middle" font-size="9" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">logs JSON</text><rect x="155" y="62" width="32" height="14" style="fill:var(--papel)"/><text x="171" y="73" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">push</text><rect x="373" y="62" width="48" height="14" style="fill:var(--papel)"/><text x="397" y="73" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">publish</text><rect x="420" y="141" width="65" height="14" style="fill:var(--papel)"/><text x="452" y="152" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">pull image</text><rect x="408" y="257" width="43" height="14" style="fill:var(--papel)"/><text x="429" y="268" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">encola</text><rect x="420" y="369" width="48" height="14" style="fill:var(--papel)"/><text x="444" y="380" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">consume</text><rect x="402" y="435" width="54" height="14" style="fill:var(--papel)"/><text x="429" y="446" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">persiste</text><rect x="662" y="283" width="43" height="14" style="fill:var(--papel)"/><text x="684" y="294" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">scrape</text><rect x="668" y="393" width="32" height="14" style="fill:var(--papel)"/><text x="684" y="404" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">logs</text></svg></div>
+          <p class="arch-hint" aria-hidden="true"><span set:html={t("arch.hint")}></span> <span class="arrow">&rarr;</span></p>
+          <p class="arch-caption" set:html={t("dock2.arch.caption")}></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="content-block">
+          <p class="section-label revelar"><span set:html={t("jazz.ov.label")}></span></p>
+          <h2 class="revelar" set:html={t("dock2.ov.title")}></h2>
+          <p class="revelar" set:html={t("dock2.ov.p1")}></p>
+          <p class="revelar" set:html={t("dock2.ov.p2")}></p>
+
+          <h3 class="revelar" set:html={t("jazz.ov.h3")}></h3>
+          <ul class="revelar">
+            <li set:html={t("dock2.ov.l1")}></li>
+            <li set:html={t("dock2.ov.l2")}></li>
+            <li set:html={t("dock2.ov.l3")}></li>
+            <li set:html={t("dock2.ov.l4")}></li>
+            <li set:html={t("dock2.ov.l5")}></li>
+          </ul>
+        </div>
+
+        <div class="content-block" style="max-width: none;">
+          <p class="section-label revelar" style="margin-top: var(--esp-7)"><span set:html={t("jazz.dec.label")}></span></p>
+          <h2 class="revelar" set:html={t("jazz.dec.title")}></h2>
+          <div class="decision-grid">
+            <div class="decision revelar">
+              <p class="q" set:html={t("dock2.dec.1.q")}></p>
+              <h4 set:html={t("dock2.dec.1.h")}></h4>
+              <p set:html={t("dock2.dec.1.b")}></p>
+            </div>
+            <div class="decision revelar" data-reveal-delay="1">
+              <p class="q" set:html={t("dock2.dec.2.q")}></p>
+              <h4 set:html={t("dock2.dec.2.h")}></h4>
+              <p set:html={t("dock2.dec.2.b")}></p>
+            </div>
+            <div class="decision revelar" data-reveal-delay="2">
+              <p class="q" set:html={t("dock2.dec.3.q")}></p>
+              <h4 set:html={t("dock2.dec.3.h")}></h4>
+              <p set:html={t("dock2.dec.3.b")}></p>
+            </div>
+            <div class="decision revelar" data-reveal-delay="3">
+              <p class="q" set:html={t("dock2.dec.4.q")}></p>
+              <h4 set:html={t("dock2.dec.4.h")}></h4>
+              <p set:html={t("dock2.dec.4.b")}></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block" style="max-width: none;">
+          <p class="section-label revelar" style="margin-top: var(--esp-7)"><span set:html={t("lab2.road.label")}></span></p>
+          <h2 class="revelar" set:html={t("dock2.road.title")}></h2>
+          <p class="revelar" style="max-width: 76ch;" set:html={t("dock2.road.intro")}></p>
+          <div class="decision-grid">
+            <div class="decision revelar">
+              <p class="q" style="color: var(--exito)" set:html={t("dock2.road.done")}></p>
+              <ul style="list-style:none; display:grid; gap:8px; margin:0;">
+                <li set:html={t("dock2.m0")}></li>
+                <li set:html={t("dock2.m1")}></li>
+                <li set:html={t("dock2.m2")}></li>
+                <li set:html={t("dock2.m3")}></li>
+              </ul>
+            </div>
+            <div class="decision revelar" data-reveal-delay="1">
+              <p class="q" set:html={t("dock2.road.next")}></p>
+              <ul style="list-style:none; display:grid; gap:8px; margin:0;">
+                <li set:html={t("dock2.m4")}></li>
+                <li set:html={t("dock2.m5")}></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block" style="max-width: none;">
+          <p class="section-label revelar" style="margin-top: var(--esp-7)"><span set:html={t("jazz.stack.label")}></span></p>
+          <h2 class="revelar" set:html={t("jazz.stack.title")}></h2>
+          <table class="stack-table revelar">
+            <thead>
+              <tr>
+                <th set:html={t("jazz.stack.th.tech")}></th>
+                <th set:html={t("jazz.stack.th.layer")}></th>
+                <th set:html={t("jazz.stack.th.role")}></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Docker · Compose</td><td set:html={t("dock2.l.orch")}></td><td set:html={t("dock2.r.orch")}></td></tr>
+              <tr><td>Python · Flask</td><td set:html={t("dock2.l.api")}></td><td set:html={t("dock2.r.api")}></td></tr>
+              <tr><td>PostgreSQL</td><td set:html={t("jazz.stack.l.data")}></td><td set:html={t("dock2.r.db")}></td></tr>
+              <tr><td>Redis (x2)</td><td set:html={t("dock2.l.cache")}></td><td set:html={t("dock2.r.cache")}></td></tr>
+              <tr><td>worker</td><td set:html={t("dock2.l.worker")}></td><td set:html={t("dock2.r.worker")}></td></tr>
+              <tr><td>GitHub Actions</td><td set:html={t("dock2.l.cicd")}></td><td set:html={t("dock2.r.cicd")}></td></tr>
+              <tr><td>Trivy · non-root</td><td set:html={t("jazz.stack.l.sec")}></td><td set:html={t("dock2.r.sec")}></td></tr>
+              <tr><td>Prometheus · Grafana</td><td set:html={t("lab2.l.mon")}></td><td set:html={t("dock2.r.mon")}></td></tr>
+              <tr><td>Fluent Bit · Elasticsearch · Kibana</td><td set:html={t("dock2.l.logs")}></td><td set:html={t("dock2.r.logs")}></td></tr>
+              <tr><td>Git · GitHub</td><td set:html={t("lab2.l.ver")}></td><td set:html={t("dock2.r.ver")}></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section" aria-label="Call to action">
+      <div class="container">
+        <div class="cta revelar">
+          <div>
+            <h2 set:html={t("dock2.cta.title")}></h2>
+            <p set:html={t("dock2.cta.sub")}></p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/juanmaescudier/docker-lab" target="_blank" rel="noopener"><span set:html={t("jazz.btn.repo")}></span></a>
+            <a class="btn" href={r.contacto}><span set:html={t("cta.contact")}></span></a>
+          </div>
+        </div>
+      </div>
+    </section>

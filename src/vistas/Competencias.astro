@@ -1,0 +1,139 @@
+---
+// Competencias y Learning Lab. Contenido migrado de skills.html.
+import { traductor, rutas } from "../i18n/index.js";
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+---
+<!-- ============ PAGE HEADER ============ -->
+    <section class="section" style="padding-bottom: var(--esp-7)">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("skills.label")}></span></p>
+        <h1 class="section-title revelar" set:html={t("skills.title")}></h1>
+        <p class="section-intro revelar" set:html={t("skills.intro")}></p>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS MATRIX ============ -->
+    <section class="section" style="padding-top: 0; border-top: none;" aria-label="Skills">
+      <div class="container">
+        <div class="skills-grid">
+          <article class="card skill-card revelar">
+            <div class="head"><h3>AWS</h3><span class="idx">01</span></div>
+            <ul class="skill-list">
+              <li>IAM</li><li>S3</li><li>Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>CloudFront</li><li>EventBridge</li>
+            </ul>
+          </article>
+          <article class="card skill-card revelar" data-reveal-delay="1">
+            <div class="head"><h3>Azure</h3><span class="idx">02</span></div>
+            <ul class="skill-list">
+              <li>Virtual Networks</li><li>Functions</li><li>Blob Storage</li><li>Entra ID</li><li>Resource Groups</li><li>Azure Monitor</li>
+            </ul>
+          </article>
+          <article class="card skill-card revelar" data-reveal-delay="2">
+            <div class="head"><h3 set:html={t("skills.cat.devops")}></h3><span class="idx">03</span></div>
+            <ul class="skill-list">
+              <li>Docker</li><li>Docker Compose</li><li>GHCR</li><li>Trivy</li><li>Make</li><li>Git</li><li>GitHub Actions</li><li>CI/CD</li>
+            </ul>
+          </article>
+          <article class="card skill-card revelar" data-reveal-delay="3">
+            <div class="head"><h3 set:html={t("skills.cat.infra")}></h3><span class="idx">04</span></div>
+            <ul class="skill-list">
+              <li>Linux (Ubuntu)</li><li set:html={t("skills.item.networking")}></li><li>Bash</li><li>systemd</li><li>cron</li><li>Nginx</li><li>Terraform</li>
+            </ul>
+          </article>
+          <article class="card skill-card revelar" data-reveal-delay="4">
+            <div class="head"><h3 set:html={t("skills.cat.secmon")}></h3><span class="idx">05</span></div>
+            <ul class="skill-list">
+              <li set:html={t("skills.item.sshhard")}></li><li set:html={t("skills.item.firewall")}></li><li set:html={t("skills.item.netseg")}></li><li>Prometheus</li><li>Grafana</li><li>cAdvisor</li><li>Elasticsearch</li><li>Kibana</li><li>Cloudflare Tunnel</li>
+            </ul>
+          </article>
+          <article class="card skill-card revelar" data-reveal-delay="4">
+            <div class="head"><h3 set:html={t("skills.cat.prog")}></h3><span class="idx">06</span></div>
+            <ul class="skill-list">
+              <li>Python</li><li>Flask</li><li>PostgreSQL</li><li>Redis</li><li>PL/SQL</li><li>PartiQL</li><li set:html={t("skills.item.shell")}></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEARNING LAB ============ -->
+    <section class="section" id="lab">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("lab.label")}></span></p>
+        <h2 class="section-title revelar" set:html={t("lab.title")}></h2>
+        <p class="section-intro revelar" set:html={t("lab.intro")}></p>
+        <div class="lab-grid">
+
+          <article class="card lab-card revelar">
+            <div class="head">
+              <h3><span class="tag">~/</span> Linux Lab</h3>
+              <span class="status-badge active"><span class="dot"></span><span set:html={t("lab.status.active")}></span></span>
+            </div>
+            <p class="lab-desc" set:html={t("lab.linux.desc")}></p>
+            <div class="tag-row"><span class="tag">Bash</span><span class="tag">systemd</span><span class="tag">cron</span><span class="tag">SSH</span><span class="tag">VirtualBox</span></div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span set:html={t("lab.progress")}></span><span>100%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="--p:100%"></div></div>
+            </div>
+          </article>
+
+          <article class="card lab-card revelar" data-reveal-delay="1">
+            <div class="head">
+              <h3><span class="tag">~/</span> AWS Lab</h3>
+              <span class="status-badge active"><span class="dot"></span><span set:html={t("lab.status.active")}></span></span>
+            </div>
+            <p class="lab-desc" set:html={t("lab.aws.desc")}></p>
+            <div class="tag-row"><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span><span class="tag">IAM</span></div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span set:html={t("lab.progress")}></span><span>100%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="--p:100%"></div></div>
+            </div>
+          </article>
+
+          <article class="card lab-card revelar" data-reveal-delay="2">
+            <div class="head">
+              <h3><span class="tag">~/</span> Docker Lab</h3>
+              <span class="status-badge progress"><span class="dot"></span><span set:html={t("lab.status.progress")}></span></span>
+            </div>
+            <p class="lab-desc" set:html={t("lab.docker.desc")}></p>
+            <div class="tag-row"><span class="tag">Dockerfile</span><span class="tag">Compose</span><span class="tag">Volumes</span><span class="tag">Registry</span></div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span set:html={t("lab.progress")}></span><span>70%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="--p:70%"></div></div>
+            </div>
+          </article>
+
+          <article class="card lab-card revelar" data-reveal-delay="3">
+            <div class="head">
+              <h3><span class="tag">~/</span> Terraform Lab</h3>
+              <span class="status-badge progress"><span class="dot"></span><span set:html={t("lab.status.progress")}></span></span>
+            </div>
+            <p class="lab-desc" set:html={t("lab.terraform.desc")}></p>
+            <div class="tag-row"><span class="tag">HCL</span><span class="tag">Providers</span><span class="tag">Modules</span><span class="tag">State</span></div>
+            <div class="progress-wrap">
+              <div class="progress-meta"><span set:html={t("lab.progress")}></span><span>45%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="--p:45%"></div></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" aria-label="Call to action">
+      <div class="container">
+        <div class="cta revelar">
+          <div>
+            <h2 set:html={t("skills.cta.title")}></h2>
+            <p set:html={t("skills.cta.sub")}></p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href={r.proyectos}><span set:html={t("cta.projects")}></span></a>
+            <a class="btn" href={r.cv} download><span set:html={t("hero.cta.cv")}></span></a>
+          </div>
+        </div>
+      </div>
+    </section>

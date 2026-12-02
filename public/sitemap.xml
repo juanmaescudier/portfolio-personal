@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.juanmaescudier.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/es/competencias/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/competencias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/competencias/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/es/proyectos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/es/contacto/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/contacto/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/es/proyectos/jazz-en-la-jungla/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/jazz-en-la-jungla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/jazz-en-la-jungla/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/jazz-en-la-jungla/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/es/proyectos/linux-aws-home-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/linux-aws-home-lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/linux-aws-home-lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/linux-aws-home-lab/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/es/proyectos/docker-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/docker-lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/docker-lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/docker-lab/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/skills/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/competencias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/skills/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/competencias/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/contacto/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/projects/jazz-en-la-jungla/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/jazz-en-la-jungla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/jazz-en-la-jungla/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/jazz-en-la-jungla/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/projects/linux-aws-home-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/linux-aws-home-lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/linux-aws-home-lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/linux-aws-home-lab/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.juanmaescudier.com/en/projects/docker-lab/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.juanmaescudier.com/es/proyectos/docker-lab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juanmaescudier.com/en/projects/docker-lab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juanmaescudier.com/es/proyectos/docker-lab/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

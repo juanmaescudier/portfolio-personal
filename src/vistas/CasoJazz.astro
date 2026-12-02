@@ -1,0 +1,170 @@
+---
+// Caso de estudio: Jazz en la Jungla. Migrado de project-jazz-en-la-jungla.html.
+import { traductor, rutas } from "../i18n/index.js";
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+---
+<!-- ===== DETAIL HERO ===== -->
+    <section class="section" style="padding-bottom: var(--esp-6)">
+      <div class="container detail-hero">
+        <p class="breadcrumb revelar">
+          <a href={r.inicio} set:html={t("nav.home")}></a><span class="sep">/</span>
+          <a href={r.proyectos} set:html={t("nav.projects")}></a><span class="sep">/</span>
+          <span>Jazz en la Jungla</span>
+        </p>
+        <p class="section-label revelar"><span set:html={t("jazz.label")}></span></p>
+        <h1 class="revelar">Jazz en la Jungla</h1>
+        <p class="lead revelar" set:html={t("jazz.lead")}></p>
+        <div class="hero-actions revelar" data-reveal-delay="1">
+          <a class="btn btn-primary" href="https://www.jazzenlajungla.com" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 13v6H5V5h6" stroke="currentColor" stroke-width="2"/></svg>
+            <span set:html={t("projects.btn.live")}></span>
+          </a>
+          <a class="btn" href="https://github.com/juanmaescudier" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            <span set:html={t("jazz.btn.repo")}></span>
+          </a>
+          <a class="btn btn-ghost" href={r.proyectos}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"/></svg>
+            <span set:html={t("jazz.btn.back")}></span>
+          </a>
+        </div>
+
+        <!-- spec strip -->
+        <div class="spec-grid revelar" data-reveal-delay="2">
+          <div class="spec"><div class="k" set:html={t("jazz.spec.role")}></div><div class="v" set:html={t("jazz.spec.role.v")}></div></div>
+          <div class="spec"><div class="k" set:html={t("jazz.spec.pattern")}></div><div class="v" set:html={t("jazz.spec.pattern.v")}></div></div>
+          <div class="spec"><div class="k" set:html={t("jazz.spec.cloud")}></div><div class="v">AWS</div></div>
+          <div class="spec"><div class="k" set:html={t("jazz.spec.iac")}></div><div class="v">Terraform · GH Actions</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ARCHITECTURE DIAGRAM ===== -->
+    <section class="section" style="padding-top: 0; border-top: none;">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("jazz.arch.label")}></span></p>
+        <h2 class="section-title revelar" set:html={t("jazz.arch.title")}></h2>
+        <div class="arch-figure revelar" data-reveal-delay="1">
+          <div class="arch-scroll"><svg viewBox="0 0 940 560" role="img" aria-label="AWS architecture diagram for Jazz en la Jungla: request flow through CloudFront to S3 and API Gateway, Lambda and DynamoDB, with a GitHub Actions and Terraform delivery pipeline." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke-width="1.4" style="stroke:var(--tinta-suave)"/></marker><marker id="arp" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke-width="1.4" style="stroke:var(--tinta)"/></marker></defs><rect x="190" y="44" width="726" height="300" fill="none" stroke-dasharray="5 5" style="stroke:var(--tinta-tenue)"/><text x="900" y="62" text-anchor="end" font-size="11" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">AWS CLOUD · eu-west</text><rect x="216" y="60" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="216" y="60" width="124" height="3" style="fill:var(--acento)"/><path d="M 263.0 82 L 293.0 82 L 289.0 109 L 267.0 109 Z" style="fill:var(--tinta)"/><ellipse cx="278.0" cy="82" rx="15" ry="4.5" opacity="0.92" style="fill:var(--papel)"/><ellipse cx="278.0" cy="82" rx="15" ry="4.5" fill="none" stroke-width="1" style="stroke:var(--tinta)"/><text x="278.0" y="126" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">S3</text><text x="278.0" y="142" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">static site</text><rect x="24" y="212" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="24" y="212" width="124" height="3" style="fill:var(--acento)"/><rect x="69.0" y="233" width="34" height="26" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><line x1="69.0" y1="240" x2="103.0" y2="240" stroke-width="2" style="stroke:var(--tinta)"/><circle cx="74.0" cy="236.5" r="1.4" style="fill:var(--tinta)"/><circle cx="78.0" cy="236.5" r="1.4" style="fill:var(--tinta)"/><text x="86.0" y="278" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">User</text><text x="86.0" y="294" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">browser</text><rect x="216" y="212" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="216" y="212" width="124" height="3" style="fill:var(--acento)"/><circle cx="278.0" cy="246" r="16" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><ellipse cx="278.0" cy="246" rx="7" ry="16" fill="none" stroke-width="1.6" style="stroke:var(--tinta)"/><line x1="262.0" y1="246" x2="294.0" y2="246" stroke-width="1.6" style="stroke:var(--tinta)"/><line x1="264.0" y1="238" x2="292.0" y2="238" stroke-width="1.2" style="stroke:var(--tinta)"/><line x1="264.0" y1="254" x2="292.0" y2="254" stroke-width="1.2" style="stroke:var(--tinta)"/><text x="278.0" y="278" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">CloudFront</text><text x="278.0" y="294" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">CDN · TLS</text><rect x="408" y="212" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="408" y="212" width="124" height="3" style="fill:var(--acento)"/><rect x="455.0" y="231" width="30" height="30" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 462.0 239 L 468.0 246 L 462.0 253" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 478.0 239 L 472.0 246 L 478.0 253" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><text x="470.0" y="278" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">API Gateway</text><text x="470.0" y="294" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">REST</text><rect x="600" y="212" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="600" y="212" width="124" height="3" style="fill:var(--acento)"/><rect x="646.0" y="230" width="32" height="32" fill="none" stroke-width="1.5" opacity="0.55" style="stroke:var(--tinta)"/><path d="M 653.0 236 L 659.0 236 L 671.0 258 M 653.0 258 L 661.0 244" fill="none" stroke-width="2.6" stroke-linecap="square" style="stroke:var(--tinta)"/><text x="662.0" y="278" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">Lambda</text><text x="662.0" y="294" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">compute</text><rect x="792" y="212" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="792" y="212" width="124" height="3" style="fill:var(--acento)"/><ellipse cx="854.0" cy="236" rx="14" ry="4.5" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 840.0 236 L 840.0 256" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 868.0 236 L 868.0 256" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 840.0 246 a14 4.5 0 0 0 28 0" fill="none" stroke-width="1.6" style="stroke:var(--tinta)"/><path d="M 840.0 256 a14 4.5 0 0 0 28 0" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 856.0 243 L 851.0 248 L 855.0 248 L 852.0 253" fill="none" stroke-width="1.6" style="stroke:var(--tinta)"/><text x="854.0" y="278" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">DynamoDB</text><text x="854.0" y="294" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">NoSQL</text><line x1="148" y1="258.0" x2="213" y2="258.0" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="182.0" y="248.0" text-anchor="middle" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">HTTPS</text><line x1="340" y1="258.0" x2="405" y2="258.0" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="374.0" y="248.0" text-anchor="middle" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">/api/*</text><line x1="532" y1="258.0" x2="597" y2="258.0" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="566.0" y="248.0" text-anchor="middle" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">invoke</text><line x1="724" y1="258.0" x2="789" y2="258.0" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="758.0" y="248.0" text-anchor="middle" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">query</text><line x1="278.0" y1="212" x2="278.0" y2="155" stroke-width="1.5" marker-end="url(#arp)" style="stroke:var(--tinta)"/><text x="287.0" y="182.0" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">origin</text><rect x="408" y="322" width="508" height="16" fill="none" stroke-width="1" opacity="0.55" style="stroke:var(--tinta)"/><g transform="translate(424,330) scale(0.42)"><path d="M 0 -15 L 13 -9 L 13 3 Q 13 13 0 16 Q -13 13 -13 3 L -13 -9 Z" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><circle cx="0" cy="-2" r="3.4" style="fill:var(--tinta)"/><rect x="-1.4" y="-2" width="2.8" height="8" style="fill:var(--tinta)"/></g><text x="442" y="333" font-size="9.5" style="fill:var(--tinta-suave);font-family:'JetBrains Mono Variable', ui-monospace, monospace">IAM — least-privilege roles &amp; policies</text><line x1="24" y1="392" x2="916" y2="392" style="stroke:var(--tinta-tenue)"/><text x="24" y="418" font-size="11" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">DELIVERY PIPELINE</text><rect x="24" y="438" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="24" y="438" width="124" height="3" style="fill:var(--acento)"/><g transform="translate(68.0,454) scale(1.5)"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05a9.4 9.4 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z" style="fill:var(--tinta)"/></g><text x="86.0" y="504" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">GitHub</text><text x="86.0" y="520" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">source</text><rect x="216" y="438" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="216" y="438" width="124" height="3" style="fill:var(--acento)"/><circle cx="278.0" cy="472" r="15" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><circle cx="278.0" cy="472" r="4.5" fill="none" stroke-width="2" style="stroke:var(--tinta)"/><path d="M 278.0 461 L 278.0 467.5 M 278.0 476.5 L 278.0 483 M 267.0 472 L 273.5 472 M 282.5 472 L 289.0 472" stroke-width="2" style="stroke:var(--tinta)"/><text x="278.0" y="504" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">GitHub Actions</text><text x="278.0" y="520" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">CI/CD</text><rect x="408" y="438" width="124" height="92" style="fill:var(--superficie);stroke:var(--linea)"/><rect x="408" y="438" width="124" height="3" style="fill:var(--acento)"/><path d="M 457.0 458 L 466.0 463 L 466.0 474 L 457.0 469 Z" style="fill:var(--tinta)"/><path d="M 467.5 464 L 476.5 469 L 476.5 480 L 467.5 475 Z" style="fill:var(--tinta)"/><path d="M 467.5 476 L 476.5 481 L 476.5 492 L 467.5 487 Z" style="fill:var(--tinta)"/><path d="M 478.0 458 L 487.0 463 L 487.0 474 L 478.0 469 Z" style="fill:var(--tinta)"/><text x="470.0" y="504" text-anchor="middle" font-weight="600" font-size="14" style="fill:var(--tinta);font-family:'Archivo Variable', 'Arial Black', sans-serif;font-stretch:112%">Terraform</text><text x="470.0" y="520" text-anchor="middle" font-size="9.5" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">IaC</text><line x1="148" y1="484.0" x2="213" y2="484.0" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="182.0" y="474.0" text-anchor="middle" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">push</text><line x1="340" y1="484.0" x2="405" y2="484.0" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="374.0" y="474.0" text-anchor="middle" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">workflow</text><line x1="470" y1="438" x2="470" y2="346" stroke-width="1.5" marker-end="url(#ar)" style="stroke:var(--tinta-suave)"/><text x="486" y="378" text-anchor="start" font-size="10" style="fill:var(--tinta-tenue);font-family:'JetBrains Mono Variable', ui-monospace, monospace">terraform apply · provisions</text></svg></div>
+          <p class="arch-hint" aria-hidden="true"><span set:html={t("arch.hint")}></span> <span class="arrow">→</span></p>
+          <p class="arch-caption" set:html={t("jazz.arch.caption")}></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OVERVIEW / DECISIONS / STACK ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="content-block">
+          <p class="section-label revelar"><span set:html={t("jazz.ov.label")}></span></p>
+          <h2 class="revelar" set:html={t("jazz.ov.title")}></h2>
+          <p class="revelar" set:html={t("jazz.ov.p1")}></p>
+          <p class="revelar" set:html={t("jazz.ov.p2")}></p>
+
+          <h3 class="revelar" set:html={t("jazz.ov.h3")}></h3>
+          <ul class="revelar">
+            <li set:html={t("jazz.ov.l1")}></li>
+            <li set:html={t("jazz.ov.l2")}></li>
+            <li set:html={t("jazz.ov.l3")}></li>
+            <li set:html={t("jazz.ov.l4")}></li>
+            <li set:html={t("jazz.ov.l5")}></li>
+          </ul>
+        </div>
+
+        <!-- decisions -->
+        <div class="content-block" style="max-width: none;">
+          <p class="section-label revelar" style="margin-top: var(--esp-7)"><span set:html={t("jazz.dec.label")}></span></p>
+          <h2 class="revelar" set:html={t("jazz.dec.title")}></h2>
+          <div class="decision-grid">
+            <div class="decision revelar">
+              <p class="q" set:html={t("jazz.dec.1.q")}></p>
+              <h4 set:html={t("jazz.dec.1.h")}></h4>
+              <p set:html={t("jazz.dec.1.b")}></p>
+            </div>
+            <div class="decision revelar" data-reveal-delay="1">
+              <p class="q" set:html={t("jazz.dec.2.q")}></p>
+              <h4 set:html={t("jazz.dec.2.h")}></h4>
+              <p set:html={t("jazz.dec.2.b")}></p>
+            </div>
+            <div class="decision revelar" data-reveal-delay="2">
+              <p class="q" set:html={t("jazz.dec.3.q")}></p>
+              <h4 set:html={t("jazz.dec.3.h")}></h4>
+              <p set:html={t("jazz.dec.3.b")}></p>
+            </div>
+            <div class="decision revelar" data-reveal-delay="3">
+              <p class="q" set:html={t("jazz.dec.4.q")}></p>
+              <h4 set:html={t("jazz.dec.4.h")}></h4>
+              <p set:html={t("jazz.dec.4.b")}></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- stack table -->
+        <div class="content-block" style="max-width: none;">
+          <p class="section-label revelar" style="margin-top: var(--esp-7)"><span set:html={t("jazz.stack.label")}></span></p>
+          <h2 class="revelar" set:html={t("jazz.stack.title")}></h2>
+          <table class="stack-table revelar">
+            <thead>
+              <tr>
+                <th set:html={t("jazz.stack.th.tech")}></th>
+                <th set:html={t("jazz.stack.th.layer")}></th>
+                <th set:html={t("jazz.stack.th.role")}></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Amazon S3</td><td set:html={t("jazz.stack.l.storage")}></td><td set:html={t("jazz.stack.r.s3")}></td></tr>
+              <tr><td>CloudFront</td><td set:html={t("jazz.stack.l.delivery")}></td><td set:html={t("jazz.stack.r.cf")}></td></tr>
+              <tr><td>API Gateway</td><td set:html={t("jazz.stack.l.api")}></td><td set:html={t("jazz.stack.r.api")}></td></tr>
+              <tr><td>AWS Lambda</td><td set:html={t("jazz.stack.l.compute")}></td><td set:html={t("jazz.stack.r.lambda")}></td></tr>
+              <tr><td>DynamoDB</td><td set:html={t("jazz.stack.l.data")}></td><td set:html={t("jazz.stack.r.ddb")}></td></tr>
+              <tr><td>Terraform</td><td set:html={t("jazz.stack.l.iac")}></td><td set:html={t("jazz.stack.r.tf")}></td></tr>
+              <tr><td>GitHub Actions</td><td set:html={t("jazz.stack.l.cicd")}></td><td set:html={t("jazz.stack.r.gha")}></td></tr>
+              <tr><td>IAM</td><td set:html={t("jazz.stack.l.sec")}></td><td set:html={t("jazz.stack.r.iam")}></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- pipeline snippet -->
+        <div class="content-block" style="max-width: none;">
+          <p class="section-label revelar" style="margin-top: var(--esp-7)"><span set:html={t("jazz.pipe.label")}></span></p>
+          <h2 class="revelar" set:html={t("jazz.pipe.title")}></h2>
+          <p class="revelar" set:html={t("jazz.pipe.intro")}></p>
+          <div class="code-block revelar" data-reveal-delay="1">
+            <div class="bar">.github/workflows/deploy.yml</div>
+<pre><span class="c"># Triggered on every push to main</span>
+on:
+  push:
+    branches: [ <span class="s">main</span> ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - <span class="k">terraform</span> init
+      - <span class="k">terraform</span> apply -auto-approve   <span class="c"># provision AWS</span>
+      - aws s3 sync ./site s3://<span class="s">$BUCKET</span>    <span class="c"># publish front end</span>
+      - aws cloudfront create-invalidation <span class="c"># bust the cache</span>
+</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section" aria-label="Call to action">
+      <div class="container">
+        <div class="cta revelar">
+          <div>
+            <h2 set:html={t("jazz.cta.title")}></h2>
+            <p set:html={t("jazz.cta.sub")}></p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.jazzenlajungla.com" target="_blank" rel="noopener"><span set:html={t("projects.btn.live")}></span></a>
+            <a class="btn" href={r.contacto}><span set:html={t("cta.contact")}></span></a>
+          </div>
+        </div>
+      </div>
+    </section>

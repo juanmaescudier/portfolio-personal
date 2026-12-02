@@ -1,0 +1,197 @@
+---
+// Portada: hero a pantalla completa con el fondo 3D del runbook, nombre gigante, índice
+// numerado de secciones y, debajo, Sobre mí, Certificaciones y Trayectoria (migradas de index.html).
+import Barra from "../componentes/Barra.astro";
+import Pie from "../componentes/Pie.astro";
+import { traductor, rutas } from "../i18n/index.js";
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const r = rutas(idioma);
+const entradas = [
+  { nombre: t("indice.sobre"), lema: t("about.title"), href: "#about" },
+  { nombre: t("indice.certs"), lema: t("certs.title"), href: "#certifications" },
+  { nombre: t("indice.trayectoria"), lema: t("timeline.title"), href: "#timeline" },
+  { nombre: t("nav.skills"), lema: t("skills.title"), href: r.competencias },
+  { nombre: t("nav.projects"), lema: t("projects.title"), href: r.proyectos, menu: [
+    { titulo: "Jazz en la Jungla", href: r["jazz-en-la-jungla"] },
+    { titulo: t("projects.lab.title"), href: r["linux-aws-home-lab"] },
+    { titulo: "Docker Lab", href: r["docker-lab"] },
+    { titulo: t("projects.docs.title"), href: r.proyectos + "#portfolio" },
+  ] },
+  { nombre: t("nav.contact"), lema: t("contact.title"), href: r.contacto },
+];
+---
+<section class="portada-hero">
+  <div id="escena" aria-hidden="true"></div>
+  <Barra idioma={idioma} pagina="inicio" portada />
+  <div class="hero-centro">
+    <div class="etiqueta">[ build · automate · operate ]</div>
+    <p class="lema">Cloud &amp; DevSecOps Junior</p>
+    <p class="hero-lead" set:html={t("hero.lead")}></p>
+    <div class="hero-botones">
+      <a class="boton boton-grande boton-tinta" href={r.proyectos}>{t("hero.cta.projects")}</a>
+      <a class="boton boton-grande" href="https://github.com/juanmaescudier" target="_blank" rel="noopener">GitHub</a>
+      <a class="boton boton-grande" href="https://www.linkedin.com/in/juanma-escudier" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="boton boton-grande" href={r.cv} download>{t("hero.cta.cv")}</a>
+    </div>
+    <div class="atajo"><span class="punto-estado" aria-hidden="true"></span><span set:html={t("hero.status")}></span></div>
+  </div>
+  <h1 class="nombre-gigante" aria-label="Juanma Escudier">juanma</h1>
+</section>
+
+<main id="main" class="contenido numerado">
+  <section id="indice" class="indice">
+    <div class="indice-cabecera revelar">
+      <h2>{t("indice.titulo")}</h2>
+      <p>{t("indice.nota")}</p>
+    </div>
+    <div class="tecnologias">
+      {entradas.map((e, i) => (
+        <div class="tec revelar" style={`transition-delay:${(i % 4) * 60}ms`}>
+          <a class="tec-cabeza" href={e.href}>
+            <span class="tec-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="tec-nombre">{e.nombre}</span>
+            <span class="tec-lema" set:html={e.lema}></span>
+          </a>
+          {e.menu && (
+            <div class:list={["tec-menu", { "tec-menu-ancho": e.menu.length > 3 }]}>
+              <div class="tec-menu-dentro">
+                <ul>
+                  {e.menu.map((s, j) => (
+                    <li style={`--i:${j}`}><a href={s.href}><span class="letra-seccion">{String.fromCharCode(65 + j)}</span><span class="tec-menu-titulo">{s.titulo}</span></a></li>
+                  ))}
+                </ul>
+                <a class="tec-menu-todo" href={e.href}>{t("indice.todo")}</a>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+<!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("about.label")}></span></p>
+        <h2 class="section-title revelar" set:html={t("about.title")}></h2>
+        <div class="about-grid">
+          <div class="about-lead revelar">
+            <p set:html={t("about.p1")}></p>
+            <p set:html={t("about.p2")}></p>
+            <div class="stat-grid">
+              <div class="stat"><div class="num"><span class="accent">6</span>+</div><div class="lbl" set:html={t("about.stat.years")}></div></div>
+              <div class="stat"><div class="num">9.73</div><div class="lbl" set:html={t("about.stat.gpa")}></div></div>
+              <div class="stat"><div class="num"><span class="accent">2</span></div><div class="lbl" set:html={t("about.stat.certs")}></div></div>
+            </div>
+          </div>
+          
+          <div class="sobre-derecha">
+          <ul class="about-points revelar" data-reveal-delay="1">
+            <li><span class="marker">01</span><span><b set:html={t("about.t1.h")}></b> — <span set:html={t("about.t1.b")}></span></span></li>
+            <li><span class="marker">02</span><span><b set:html={t("about.t2.h")}></b> — <span set:html={t("about.t2.b")}></span></span></li>
+            <li><span class="marker">03</span><span><b set:html={t("about.t3.h")}></b> — <span set:html={t("about.t3.b")}></span></span></li>
+            <li><span class="marker">04</span><span><b set:html={t("about.t4.h")}></b> — <span set:html={t("about.t4.b")}></span></span></li>
+            <li><span class="marker">05</span><span><b set:html={t("about.t5.h")}></b> — <span set:html={t("about.t5.b")}></span></span></li>
+          </ul>
+          <div class="bloque terminal-perfil revelar" aria-hidden="true">
+            <div class="cabecera"><span><span class="lenguaje">bash</span><span class="para" set:html={t("terminal.titulo")}></span></span></div>
+            <pre><code><span class="t-kw">$</span> cat profile.json
+&#123;
+  <span class="t-var">"role"</span>: <span class="t-str">"Cloud &amp; DevSecOps Junior"</span>,
+  <span class="t-var">"location"</span>: <span class="t-str">"Cádiz, ES"</span>,
+  <span class="t-var">"cloud"</span>: [<span class="t-str">"AWS"</span>, <span class="t-str">"Azure"</span>],
+  <span class="t-var">"iac"</span>: <span class="t-str">"Terraform"</span>,
+  <span class="t-var">"ci_cd"</span>: <span class="t-str">"GitHub Actions"</span>,
+  <span class="t-var">"certified"</span>: <span class="t-num">true</span>
+&#125;
+<span class="t-kw">$</span> terraform apply <span class="cursor-terminal">█</span></code></pre>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("certs.label")}></span></p>
+        <h2 class="section-title revelar" set:html={t("certs.title")}></h2>
+        <p class="section-intro revelar" set:html={t("certs.intro")}></p>
+        <div class="cert-grid">
+          <article class="card cert-card earned revelar">
+            <div class="badge" aria-hidden="true">AWS</div>
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p class="issuer">Amazon Web Services</p>
+            <div class="meta"><span set:html={t("certs.status.earned")}></span><span class="ok" style="color:var(--exito)">● <span set:html={t("certs.verified")}></span></span></div>
+          </article>
+          <article class="card cert-card earned revelar" data-reveal-delay="1">
+            <div class="badge" aria-hidden="true">AZ</div>
+            <h3>Azure Fundamentals (AZ-900)</h3>
+            <p class="issuer">Microsoft</p>
+            <div class="meta"><span set:html={t("certs.status.earned")}></span><span style="color:var(--exito)">● <span set:html={t("certs.verified")}></span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <p class="section-label revelar"><span set:html={t("timeline.label")}></span></p>
+        <h2 class="section-title revelar" set:html={t("timeline.title")}></h2>
+        <div class="timeline">
+          <div class="tl-item revelar">
+            <span class="node" aria-hidden="true"></span>
+            <span class="period">2019 — 2025</span>
+            <h3 set:html={t("tl.1.h")}></h3>
+            <p class="org">INiBICA · Universidad de Cádiz</p>
+            <p set:html={t("tl.1.b")}></p>
+            <span class="role-tag" set:html={t("tl.1.tag")}></span>
+          </div>
+          <div class="tl-item revelar" data-reveal-delay="1">
+            <span class="node" aria-hidden="true"></span>
+            <span class="period">2019 — 2025</span>
+            <h3 set:html={t("tl.2.h")}></h3>
+            <p class="org">Universidad de Cádiz</p>
+            <p set:html={t("tl.2.b")}></p>
+            <span class="role-tag" set:html={t("tl.2.tag")}></span>
+          </div>
+          <div class="tl-item revelar" data-reveal-delay="2">
+            <span class="node" aria-hidden="true"></span>
+            <span class="period">2025 — 2027</span>
+            <h3 set:html={t("tl.3.h")}></h3>
+            <p class="org" set:html={t("tl.3.org")}></p>
+            <p set:html={t("tl.3.b")}></p>
+            <span class="role-tag" set:html={t("tl.3.tag")}></span>
+          </div>
+          <div class="tl-item current revelar" data-reveal-delay="3">
+            <span class="node" aria-hidden="true"></span>
+            <span class="period">2025 — <span set:html={t("timeline.now")}></span></span>
+            <h3 set:html={t("tl.4.h")}></h3>
+            <p class="org" set:html={t("tl.4.org")}></p>
+            <p set:html={t("tl.4.b")}></p>
+            <span class="role-tag" set:html={t("tl.4.tag")}></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" aria-label="Call to action">
+      <div class="container">
+        <div class="cta revelar">
+          <div>
+            <h2 set:html={t("cta.title")}></h2>
+            <p set:html={t("cta.sub")}></p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href={r.proyectos}><span set:html={t("cta.projects")}></span></a>
+            <a class="btn" href={r.contacto}><span set:html={t("cta.contact")}></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+<Pie idioma={idioma} />
+<script>import "../scripts/portada-3d.js";</script>
