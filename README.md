@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-  Personal portfolio for <strong>Juan Manuel Escudier Vázquez</strong> — Cloud &amp; DevSecOps Junior.<br>
-  A static site built with <strong>Astro</strong>, sharing the visual language ("paper and ink") of my runbook, and deployed on <strong>Cloudflare Pages</strong>.
+  My personal portfolio. I'm <strong>Juan Manuel Escudier Vázquez</strong>, Cloud &amp; DevSecOps Junior.<br>
+  I built it as a static site with <strong>Astro</strong>, using the same visual language ("paper and ink") as my runbook, and I deploy it on <strong>Cloudflare Pages</strong>.
 </p>
 
 <p align="center">🔗 <strong>Live:</strong> <a href="https://www.juanmaescudier.com">www.juanmaescudier.com</a></p>

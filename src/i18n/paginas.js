@@ -3,27 +3,27 @@
 export const META = {
   inicio: {
     es: { titulo: "Juanma Escudier — Cloud & DevSecOps Junior",
-          descripcion: "Juanma Escudier, Cloud & DevSecOps Junior. Construyo infraestructura cloud-native y automatizada con AWS, Linux, Terraform, Docker y CI/CD. Certificado en AWS Cloud Practitioner y Azure Fundamentals (AZ-900)." },
+          descripcion: "Soy Juanma Escudier, Cloud & DevSecOps Junior. Construyo y automatizo infraestructura cloud con AWS, Linux, Docker y CI/CD, integrando la seguridad en cada paso. Certificado en AWS Cloud Practitioner y Azure Fundamentals (AZ-900)." },
     en: { titulo: "Juanma Escudier — Cloud & DevSecOps Junior",
-          descripcion: "Juanma Escudier — Cloud & DevSecOps Junior. Building cloud-native, automated infrastructure with AWS, Linux, Terraform, Docker and CI/CD. AWS Certified Cloud Practitioner & Azure Fundamentals (AZ-900)." },
+          descripcion: "I'm Juanma Escudier, Cloud & DevSecOps Junior. I build and automate cloud infrastructure with AWS, Linux, Docker and CI/CD, building security into every step. AWS Certified Cloud Practitioner and Azure Fundamentals (AZ-900)." },
   },
   competencias: {
     es: { titulo: "Competencias y Learning Lab — Juanma Escudier",
-          descripcion: "Matriz de competencias técnicas y laboratorio práctico: AWS, Docker, Terraform, Linux, CI/CD, Bash y Python. Juanma Escudier, Cloud & DevSecOps Junior." },
+          descripcion: "Mi matriz de competencias técnicas y mi laboratorio práctico: AWS, Docker, Terraform, Linux, CI/CD, Bash y Python." },
     en: { titulo: "Skills & Learning Lab — Juanma Escudier",
-          descripcion: "Technical skills matrix and hands-on learning lab — AWS, Docker, Terraform, Linux, CI/CD, Bash and Python by Juanma Escudier, Cloud & DevSecOps Junior." },
+          descripcion: "My technical skills matrix and hands-on learning lab: AWS, Docker, Terraform, Linux, CI/CD, Bash and Python." },
   },
   proyectos: {
     es: { titulo: "Proyectos — Juanma Escudier",
-          descripcion: "Proyectos de Cloud y DevOps de Juanma Escudier, entre ellos Jazz en la Jungla, una plataforma web serverless en AWS con S3, CloudFront, API Gateway, Lambda, DynamoDB, Terraform y GitHub Actions." },
+          descripcion: "Mis proyectos de Cloud y DevSecOps, entre ellos Jazz en la Jungla, una plataforma web serverless en AWS con S3, CloudFront, API Gateway, Lambda, DynamoDB, Terraform y GitHub Actions." },
     en: { titulo: "Projects — Juanma Escudier",
-          descripcion: "Cloud & DevOps projects by Juanma Escudier — including Jazz en la Jungla, a serverless web platform on AWS built with S3, CloudFront, API Gateway, Lambda, DynamoDB, Terraform and GitHub Actions." },
+          descripcion: "My Cloud & DevSecOps projects, including Jazz en la Jungla, a serverless web platform on AWS built with S3, CloudFront, API Gateway, Lambda, DynamoDB, Terraform and GitHub Actions." },
   },
   contacto: {
     es: { titulo: "Contacto — Juanma Escudier",
-          descripcion: "Contacta con Juanma Escudier, Cloud & DevSecOps Junior: correo, LinkedIn y GitHub. Disponible para teletrabajo y reubicación." },
+          descripcion: "Escríbeme por correo, LinkedIn o GitHub. Soy Cloud & DevSecOps Junior y estoy disponible para teletrabajo y reubicación." },
     en: { titulo: "Contact — Juanma Escudier",
-          descripcion: "Get in touch with Juanma Escudier, Cloud & DevSecOps Junior — email, LinkedIn and GitHub. Open to remote and relocation." },
+          descripcion: "Get in touch with me by email, LinkedIn or GitHub. I'm a Cloud & DevSecOps Junior, open to remote work and relocation." },
   },
   "jazz-en-la-jungla": {
     es: { titulo: "Jazz en la Jungla — Serverless en AWS · Juanma Escudier",
